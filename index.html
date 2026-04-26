@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Catalog Pro - Transform Your WooCommerce Product Browsing</title>
+	<link rel="icon" type="image/x-icon" href="https://s3-us-west-2.amazonaws.com/freemius/plugins/22438/icons/1d7c0d5242bc05bcc3a677f09ecd8dde.png">
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			scroll-behavior: smooth;
+		}
+
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+			line-height: 1.6;
+			color: #333;
+			overflow-x: hidden;
+		}
+
+		.hero {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+			padding: 120px 20px 80px;
+			text-align: center;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.hero::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none"/><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+			animation: float 20s linear infinite;
+		}
+
+		@keyframes float {
+			0% {
+				transform: translateY(0);
+			}
+
+			100% {
+				transform: translateY(-100px);
+			}
+		}
+
+		.hero-content {
+			position: relative;
+			z-index: 1;
+			max-width: 800px;
+			margin: 0 auto;
+		}
+
+		h1 {
+			font-size: 3.5em;
+			font-weight: 800;
+			margin-bottom: 20px;
+			animation: fadeInUp 0.8s ease;
+		}
+
+		@keyframes fadeInUp {
+			from {
+				opacity: 0;
+				transform: translateY(30px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		.hero p {
+			font-size: 1.4em;
+			margin-bottom: 30px;
+			opacity: 0.95;
+			animation: fadeInUp 0.8s ease 0.2s backwards;
+		}
+
+		.hero-buttons {
+			display: flex;
+			gap: 16px;
+			justify-content: center;
+			flex-wrap: wrap;
+			animation: fadeInUp 0.8s ease 0.4s backwards;
+		}
+
+		.cta-button {
+			display: inline-block;
+			padding: 18px 45px;
+			background: white;
+			color: #667eea;
+			text-decoration: none;
+			border-radius: 50px;
+			font-weight: 700;
+			font-size: 1.1em;
+			transition: all 0.3s ease;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+		}
+
+		.cta-button:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+		}
+
+		.demo-button {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 18px 45px;
+			background: transparent;
+			color: white;
+			text-decoration: none;
+			border-radius: 50px;
+			font-weight: 700;
+			font-size: 1.1em;
+			transition: all 0.3s ease;
+			border: 2px solid rgba(255, 255, 255, 0.7);
+		}
+
+		.demo-button:hover {
+			background: rgba(255, 255, 255, 0.15);
+			border-color: white;
+			transform: translateY(-3px);
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+		}
+
+		.pulse-dot {
+			width: 10px;
+			height: 10px;
+			background: #68d391;
+			border-radius: 50%;
+			display: inline-block;
+			animation: pulse 1.5s infinite;
+		}
+
+		@keyframes pulse {
+
+			0%,
+			100% {
+				transform: scale(1);
+				opacity: 1;
+			}
+
+			50% {
+				transform: scale(1.4);
+				opacity: 0.7;
+			}
+		}
+
+		.container {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 0 20px;
+		}
+
+		.features {
+			padding: 80px 0;
+			background: #f8f9fa;
+		}
+
+		.section-title {
+			text-align: center;
+			font-size: 2.5em;
+			margin-bottom: 60px;
+			color: #2d3748;
+		}
+
+		.feature-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 40px;
+			margin-top: 40px;
+		}
+
+		.feature-card {
+			background: white;
+			padding: 40px;
+			border-radius: 20px;
+			box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+			transition: all 0.3s ease;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.feature-card::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 5px;
+			background: linear-gradient(90deg, #667eea, #764ba2);
+			transform: scaleX(0);
+			transition: transform 0.3s ease;
+		}
+
+		.feature-card:hover {
+			transform: translateY(-10px);
+			box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+		}
+
+		.feature-card:hover::before {
+			transform: scaleX(1);
+		}
+
+		.feature-icon {
+			width: 70px;
+			height: 70px;
+			background: linear-gradient(135deg, #667eea, #764ba2);
+			border-radius: 15px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 2em;
+			margin-bottom: 20px;
+		}
+
+		.feature-card h3 {
+			font-size: 1.5em;
+			margin-bottom: 15px;
+			color: #2d3748;
+		}
+
+		.feature-card p {
+			color: #718096;
+			line-height: 1.8;
+		}
+
+		.demo-section {
+			padding: 80px 0;
+			background: white;
+		}
+
+		.video-container {
+			max-width: 900px;
+			margin: 40px auto;
+		}
+
+		/* Live Demo Banner */
+		.live-demo-banner {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			border-radius: 20px;
+			padding: 50px 40px;
+			text-align: center;
+			color: white;
+			margin: 60px auto 0;
+			max-width: 700px;
+			box-shadow: 0 15px 50px rgba(102, 126, 234, 0.35);
+		}
+
+		.live-demo-banner h3 {
+			font-size: 1.7em;
+			margin-bottom: 10px;
+		}
+
+		.live-demo-banner p {
+			opacity: 0.9;
+			margin-bottom: 28px;
+			font-size: 1.1em;
+		}
+
+		.live-demo-banner .demo-link {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			padding: 16px 40px;
+			background: white;
+			color: #667eea;
+			text-decoration: none;
+			border-radius: 50px;
+			font-weight: 700;
+			font-size: 1.1em;
+			transition: all 0.3s ease;
+			box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+		}
+
+		.live-demo-banner .demo-link:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+		}
+
+		.screenshots-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 40px;
+			margin-top: 40px;
+		}
+
+		.screenshot-card {
+			text-align: center;
+		}
+
+		.customization {
+			padding: 80px 0;
+			background: #2d3748;
+			color: white;
+		}
+
+		.customization .section-title {
+			color: white;
+		}
+
+		.customization-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+			gap: 30px;
+			margin-top: 40px;
+		}
+
+		.custom-item {
+			background: rgba(255, 255, 255, 0.1);
+			padding: 30px;
+			border-radius: 15px;
+			backdrop-filter: blur(10px);
+			border: 1px solid rgba(255, 255, 255, 0.2);
+			transition: all 0.3s ease;
+		}
+
+		.custom-item:hover {
+			background: rgba(255, 255, 255, 0.15);
+			transform: scale(1.05);
+		}
+
+		.custom-item h4 {
+			font-size: 1.3em;
+			margin-bottom: 10px;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.pricing {
+			padding: 80px 0;
+			background: #f8f9fa;
+			text-align: center;
+		}
+
+		.price-card {
+			background: white;
+			max-width: 500px;
+			margin: 40px auto;
+			padding: min(50px, 11vw);
+			border-radius: 20px;
+			box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+		}
+
+		.price {
+			font-size: 3em;
+			font-weight: 800;
+			color: #667eea;
+			margin: 20px 0;
+		}
+
+		.price-features {
+			text-align: left;
+			margin: 30px 0;
+		}
+
+		.price-features li {
+			padding: 12px 0;
+			border-bottom: 1px solid #e2e8f0;
+			list-style: none;
+		}
+
+		.price-features li::before {
+			content: '✓';
+			color: #48bb78;
+			font-weight: bold;
+			margin-right: 10px;
+		}
+
+		.footer {
+			background: #1a202c;
+			color: white;
+			padding: 40px 20px;
+			text-align: center;
+		}
+
+		@media (max-width: 768px) {
+			h1 {
+				font-size: 2.5em;
+			}
+
+			.hero p {
+				font-size: 1.2em;
+			}
+
+			.section-title {
+				font-size: 2em;
+			}
+
+			.hero-buttons {
+				flex-direction: column;
+				align-items: center;
+			}
+		}
+
+		.badge {
+			display: inline-block;
+			padding: 8px 20px;
+			background: rgba(255, 255, 255, 0.2);
+			border-radius: 20px;
+			font-size: 0.9em;
+			margin-bottom: 20px;
+			animation: fadeInUp 0.8s ease 0.1s backwards;
+		}
+	</style>
+</head>
+
+<body>
+	<section class="hero">
+		<div class="hero-content">
+			<div class="badge">🚀 WooCommerce Plugin</div>
+			<h1>Transform Product Browsing Into an Experience</h1>
+			<p>It was never easier to browse your products. Make your products a stunning, swipeable product catalog that makes your customers fall in love with browsing your store</p>
+			<div class="hero-buttons">
+				<a href="#pricing" class="cta-button">Get Started Today</a>
+				<a href="https://woo-product-catalog.wuaze.com/shop/" target="_blank" rel="noopener noreferrer" class="demo-button">
+					<span class="pulse-dot"></span>
+					See Live Demo
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="features">
+		<div class="container">
+			<h2 class="section-title">Powerful Features That Drive Sales</h2>
+			<div class="feature-grid">
+				<div class="feature-card">
+					<div class="feature-icon">📱</div>
+					<h3>Fully Responsive</h3>
+					<p>Beautiful catalog display on all devices - desktop, tablet, and mobile. Your customers get a premium experience everywhere.</p>
+				</div>
+				<div class="feature-card">
+					<div class="feature-icon">🌍</div>
+					<h3>9 Languages Supported</h3>
+					<p>Reach global audiences with multilanguage support. Seamlessly serve customers in their preferred language.</p>
+				</div>
+				<div class="feature-card">
+					<div class="feature-icon">🎨</div>
+					<h3>Complete Customization</h3>
+					<p>Control button colors, position, background colors, text display, and more. Make it perfectly match your brand.</p>
+				</div>
+				<div class="feature-card">
+					<div class="feature-icon">🖼️</div>
+					<h3>Image Gallery</h3>
+					<p>Showcase multiple product photos with an elegant gallery view. Let customers see every angle of your products.</p>
+				</div>
+				<div class="feature-card">
+					<div class="feature-icon">↔️</div>
+					<h3>Swipe Navigation</h3>
+					<p>Intuitive drag-to-browse functionality with smooth transitions. Browse products feels natural and engaging.</p>
+				</div>
+				<div class="feature-card">
+					<div class="feature-icon">⚙️</div>
+					<h3>Flexible Display Options</h3>
+					<p>Choose to show or hide prices, SKU, availability, and product descriptions. Total control over what customers see.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="demo-section">
+		<div class="container">
+			<h2 class="section-title">See It In Action</h2>
+
+			<div class="video-container">
+
+
+
+				<iframe width="100%" height="400" src="https://www.youtube.com/embed/-V5M5s19snw?si=IFZqad42PiS7wsYk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+				<p style="text-align: center; margin-top: 20px; color: #718096; font-size: 1.1em;">
+					See how easy it is to set up and customize your catalog in just minutes
+				</p>
+			</div>
+
+			<div class="live-demo-banner">
+				<h3>🛍️ Try It Yourself</h3>
+				<p>Experience the plugin live on a real WooCommerce store — no signup needed.</p>
+				<a href="https://woo-product-catalog.wuaze.com/shop/" target="_blank" rel="noopener noreferrer" class="demo-link">
+					<span class="pulse-dot"></span>
+					Open Live Demo Store
+				</a>
+			</div>
+
+
+		</div>
+	</section>
+
+	<section class="customization">
+		<div class="container">
+			<h2 class="section-title">Customize Everything</h2>
+			<div class="customization-grid">
+				<div class="custom-item">
+					<h4>📍 Button Position</h4>
+					<p>Place the catalog button on any side of your site</p>
+				</div>
+				<div class="custom-item">
+					<h4>🎨 Color Control</h4>
+					<p>Customize button and background colors to match your brand</p>
+				</div>
+				<div class="custom-item">
+					<h4>✏️ Text Options</h4>
+					<p>Show or hide button text, display only icons if you prefer</p>
+				</div>
+				<div class="custom-item">
+					<h4>🖼️ Opening Pages</h4>
+					<p>Custom opening and closing pages with your branding</p>
+				</div>
+				<div class="custom-item">
+					<h4>📦 Product details</h4>
+					<p>Toggle price, SKU and stocks visibility on or off for your catalog</p>
+				</div>
+				<div class="custom-item">
+					<h4>🛒 Add to cart </h4>
+					<p>Add your desired products to the cart directly from the catalog</p>
+				</div>
+				<div class="custom-item">
+					<h4>🔗 Product Links</h4>
+					<p>Direct buttons to individual product pages</p>
+				</div>
+				<div class="custom-item">
+					<h4>❗Exclude options</h4>
+					<p>Decide which products to exclude from your catalog</p>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="pricing" id="pricing">
+		<div class="container">
+			<h2 class="section-title">Start Using The Catalog Today</h2>
+			<div class="price-card">
+				<h3>Catalog Pro</h3>
+				<div class="price">$29.99</div>
+				<p style="color: #718096; margin-bottom: 30px;">One-time payment, lifetime updates</p>
+				<ul class="price-features">
+					<li>All premium features included</li>
+					<li>9 language support</li>
+					<li>Fully responsive design</li>
+					<li>Complete customization options</li>
+					<li>Regular updates</li>
+					<li>Priority support</li>
+					<li>7-day money-back guarantee</li>
+				</ul>
+				<button id="purchase" class="cta-button" style="border:unset;">Get Now</button>
+
+
+				<script type="text/javascript" src="https://checkout.freemius.com/js/v1/"></script>
+				<script type="text/javascript">
+					const handler = new FS.Checkout({
+						product_id: '22438',
+						plan_id: '41744',
+						public_key: 'pk_decf673263b7ccc12b9659f92b9c1',
+						image: 'https://s3-us-west-2.amazonaws.com/freemius/plugins/22438/icons/1d7c0d5242bc05bcc3a677f09ecd8dde.png'
+					});
+
+					document.getElementById('purchase').addEventListener('click', (e) => {
+						e.preventDefault();
+
+						handler.open({
+							name: 'Woocommerce Products Catalog',
+							licenses: 1,
+							purchaseCompleted: (response) => {
+								// The logic here will be executed immediately after the purchase confirmation
+								console.log('Purchase completed:', response);
+								console.log('User email:', response.user.email);
+								console.log('License key:', response.license.key);
+							},
+							success: (response) => {
+								// The logic here will be executed after the customer closes the checkout, 
+								// after a successful purchase
+								console.log('Checkout closed after successful purchase:', response);
+								console.log('User email:', response.user.email);
+								console.log('License key:', response.license.key);
+							}
+						});
+					});
+				</script>
+			</div>
+		</div>
+	</section>
+
+	<footer class="footer">
+		<div class="container">
+			<p>&copy; <?= date('Y'); ?> Catalog Pro. All rights reserved.</p>
+			<p style="margin-top: 10px; opacity: 0.7;">
+				<a href="mailto:relplugins@gmail.com" style="color: inherit; text-decoration: none;">
+					Questions? Contact us at relplugins@gmail.com
+				</a>
+			</p>
+		</div>
+	</footer>
+</body>
+
+</html>
